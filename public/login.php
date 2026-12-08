@@ -1,6 +1,7 @@
 <?php
 /**
- * Halaman login. Form dikirim lewat fetch ke POST api/login (login.js).
+ * Halaman login cadangan (utamanya login lewat modal di landing page,
+ * index.php). Form dikirim lewat fetch ke POST api/login (login.js).
  * Tidak ada lagi tombol "Daftar Akun Baru" dan teks password bawaan:
  * akun dibuat admin dari menu Pengguna.
  */
@@ -49,24 +50,11 @@ try {
                 <p class="login-subtitle"><?= e($set['kepanjangan']) ?></p>
             </div>
 
-            <div id="login-error" class="alert alert-danger d-none" role="alert"></div>
-
-            <form id="login-form" novalidate>
-                <div class="form-floating mb-3">
-                    <input type="text" class="form-control" id="username" name="username" placeholder="Username" autocomplete="username" autocapitalize="none" required autofocus>
-                    <label for="username">Username</label>
-                </div>
-                <div class="form-floating mb-3">
-                    <input type="password" class="form-control" id="password" name="password" placeholder="Password" autocomplete="current-password" required>
-                    <label for="password">Password</label>
-                </div>
-                <button type="submit" class="btn btn-primary btn-login" id="login-btn">
-                    <i class="bi bi-box-arrow-in-right me-2"></i>Masuk
-                </button>
-            </form>
+            <?php view('partials/form_login'); ?>
 
             <div class="mt-4 text-center">
                 <small class="text-muted">Belum punya akun? Hubungi admin <?= e($set['instansi_singkat']) ?>.</small>
+                <div class="mt-2"><a href="./" class="small"><i class="bi bi-arrow-left me-1"></i>Kembali ke beranda</a></div>
             </div>
         </div>
     </div>

@@ -17,7 +17,7 @@ Auth::startSession();
 
 $user = Auth::user();
 if ($user === null) {
-    header('Location: login.php');
+    header('Location: index.php#login');
     exit;
 }
 if ($user['wajib_ganti_password']) {

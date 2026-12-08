@@ -41,6 +41,46 @@ final class StatistikController
         ]);
     }
 
+    /**
+     * Ringkasan untuk landing page publik (belum login). HANYA angka agregat:
+     * tidak ada nama, instansi, nomor HP, atau komentar tamu.
+     */
+    public static function ringkasPublik(): array
+    {
+        $hariIni = new \DateTimeImmutable('today');
+        $besok = $hariIni->modify('+1 day')->format('Y-m-d 00:00:00');
+        $awalBulan = $hariIni->modify('first day of this month')->format('Y-m-d 00:00:00');
+
+        $r = Database::one(
+            "SELECT COUNT(*) AS total,
+                    COALESCE(SUM(status = 'menunggu'), 0) AS menunggu,
+                    COALESCE(SUM(status = 'diterima'), 0) AS diterima,
+                    COALESCE(SUM(status = 'selesai'), 0)  AS selesai,
+                    COALESCE(SUM(tanggal >= ? AND tanggal < ?), 0) AS hari_ini,
+                    COALESCE(SUM(tanggal >= ? AND tanggal < ?), 0) AS bulan_ini
+               FROM tamu",
+            [$hariIni->format('Y-m-d 00:00:00'), $besok, $awalBulan, $besok]
+        ) ?? [];
+
+        $tahun = $hariIni->format('Y');
+        $ikm = StatistikIkm::hitung(new Periode("{$tahun}-01-01", "{$tahun}-12-31"), 0);
+
+        return [
+            'total'     => (int) ($r['total'] ?? 0),
+            'menunggu'  => (int) ($r['menunggu'] ?? 0),
+            'diterima'  => (int) ($r['diterima'] ?? 0),
+            'selesai'   => (int) ($r['selesai'] ?? 0),
+            'hari_ini'  => (int) ($r['hari_ini'] ?? 0),
+            'bulan_ini' => (int) ($r['bulan_ini'] ?? 0),
+            'ikm'       => [
+                'tahun'     => $tahun,
+                'responden' => $ikm['responden'],
+                'nilai'     => $ikm['nilai_ikm'],
+                'kategori'  => $ikm['kategori'],
+            ],
+        ];
+    }
+
     /** GET /api/statistik/ikm?awal=&akhir= */
     public function ikm(): void
     {

@@ -1,7 +1,8 @@
 <?php
 /**
- * Kerangka halaman aplikasi. Session dicek di server: belum login ->
- * dialihkan ke login.php. Menu dan halaman hanya dirender sesuai peran.
+ * Halaman utama. Session dicek di server: belum login -> landing page publik
+ * (src/Views/landing.php) dengan modal login; sudah login -> kerangka aplikasi.
+ * Menu dan halaman hanya dirender sesuai peran.
  * Semua data dimuat app.js lewat API JSON (api/...).
  */
 declare(strict_types=1);
@@ -10,6 +11,7 @@ require dirname(__DIR__) . '/src/bootstrap.php';
 
 use App\Auth;
 use App\Controllers\MasterController;
+use App\Controllers\StatistikController;
 use App\Core\Csrf;
 use App\Core\Http;
 
@@ -17,12 +19,14 @@ Http::pageHeaders();
 Auth::startSession();
 
 $user = Auth::user();
+$set = MasterController::ambilPengaturan();
+
+// Belum login: tampilkan landing page publik (statistik agregat + modal login).
 if ($user === null) {
-    header('Location: login.php');
+    view('landing', ['set' => $set, 'stat' => StatistikController::ringkasPublik()]);
     exit;
 }
 
-$set = MasterController::ambilPengaturan();
 $role = $user['role'];
 $bisaInput = in_array($role, ['admin', 'operator'], true);
 $isAdmin = $role === 'admin';

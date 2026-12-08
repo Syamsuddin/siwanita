@@ -53,7 +53,7 @@
         const data = await res.json().catch(() => ({ ok: false, message: 'Respons server tidak valid.' }));
 
         if (res.status === 401) {
-            window.location.replace('login.php');
+            window.location.replace('index.php#login');
             throw new ApiError(data.message || 'Sesi berakhir.', 401);
         }
         if (res.status === 403 && data.errors && data.errors.wajib_ganti_password) {

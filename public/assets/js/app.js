@@ -661,7 +661,7 @@
 
     async function logout() {
         await jalankan(() => api.post('logout'));
-        window.location.replace('login.php');
+        window.location.replace('index.php');
     }
 
     // =================================================================

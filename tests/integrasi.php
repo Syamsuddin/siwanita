@@ -450,6 +450,27 @@ Uji::kasus('baris error menolak seluruh import', function () use ($op, $csv) {
 
 Uji::bagian('Integrasi: halaman, aset & keandalan');
 
+Uji::kasus('landing page publik: statistik agregat tanpa data pribadi + modal login', function () use ($base, $op) {
+    $nama = 'Landing Rahasia ' . random_int(1000, 9999);
+    tamuSelesai($op, $nama);
+    $total = (int) Database::value('SELECT COUNT(*) FROM tamu');
+
+    $tamu = new Klien($base);
+    $r = $tamu->minta('GET', 'index.php');
+    status(200, $r, 'landing');
+    benar(str_contains($r['body'], 'id="loginModal"'), 'modal login ada');
+    benar(str_contains($r['body'], 'id="login-form"'), 'form login ada');
+    benar(str_contains($r['body'], '>' . number_format($total, 0, ',', '.') . '<'), 'total tamu tampil');
+    benar(!str_contains($r['body'], $nama), 'nama tamu tidak bocor');
+    benar(!str_contains($r['body'], 'id="main-app"'), 'kerangka aplikasi tidak dirender');
+
+    // Login memakai token CSRF dari landing (bukan login.php), lalu index.php = aplikasi
+    preg_match('/name="csrf-token" content="([^"]+)"/', $r['body'], $m);
+    $tamu->csrf = $m[1];
+    status(200, $tamu->api('POST', 'login', ['username' => 'pim', 'password' => 'Pimpinan123']), 'login dari landing');
+    benar(str_contains($tamu->minta('GET', 'index.php')['body'], 'id="main-app"'), 'setelah login tampil aplikasi');
+});
+
 Uji::kasus('CSP tanpa CDN dan aset vendor lokal tersaji', function () use ($admin) {
     $r = $admin->minta('GET', 'index.php');
     status(200, $r);

@@ -560,3 +560,57 @@ body::before {
 
 /* Audit log */
 .audit-detail { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: #475569; word-break: break-word; }
+
+/* =====================================================================
+   Landing page publik (index.php saat belum login) + modal login
+   ===================================================================== */
+.landing { display: flex; flex-direction: column; }
+.landing-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    padding: 12px 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.landing-brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+.landing-brand:hover { color: #fff; }
+.landing-brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.85); }
+.landing-brand span { display: flex; flex-direction: column; line-height: 1.15; }
+.landing-brand small { color: rgba(255, 255, 255, 0.6); font-size: 0.75rem; }
+.btn-masuk { font-weight: 600; border-radius: 8px; padding: 6px 18px; }
+
+.landing-main { flex: 1; padding-top: 48px; padding-bottom: 32px; }
+.landing-hero { margin-bottom: 40px; }
+.landing-hero-logo {
+    width: 110px; height: 110px; border-radius: 50%; object-fit: cover; margin-bottom: 18px;
+    border: 4px solid rgba(255, 255, 255, 0.9); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+}
+.landing-hero h1 { font-weight: 800; letter-spacing: 0.04em; font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 4px; }
+.landing-instansi { color: rgba(255, 255, 255, 0.7); margin-bottom: 14px; }
+.landing-motto {
+    display: inline-block; margin: 0; padding: 6px 16px; border-radius: 999px; font-size: 0.9rem;
+    background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #d1fae5;
+}
+
+.landing .stat-card h2 { font-weight: 700; }
+.landing-info { background: rgba(255, 255, 255, 0.95); border: none; border-radius: 12px; }
+.landing-info .card-body { display: flex; align-items: center; gap: 16px; }
+.landing-info-ikon {
+    font-size: 1.6rem; color: var(--primary-color); background: rgba(30, 64, 175, 0.1);
+    width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.landing-info-label { color: #64748b; font-size: 0.85rem; }
+.landing-info-angka { font-size: 1.6rem; font-weight: 700; color: #0f172a; line-height: 1.2; }
+.landing-mutu { font-size: 0.7rem; vertical-align: middle; background: #f1f5f9; }
+.landing-mutu.category-tidak-baik { color: #dc2626; }
+.landing-cta { margin-top: 24px; }
+.landing-footer { color: rgba(255, 255, 255, 0.55); font-size: 0.85rem; padding: 18px 0 24px; }
+
+/* Modal login: memakai gaya .login-card */
+.login-modal { position: relative; max-width: 420px; margin: 0 auto; border: none; }
+.login-modal-close { position: absolute; top: 16px; right: 16px; }
+.login-card .input-group .form-floating { flex: 1 1 auto; }
+.login-card .input-group .btn { border-color: #dee2e6; color: #64748b; }
+.btn-login .bi { pointer-events: none; }
