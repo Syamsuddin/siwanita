@@ -142,8 +142,14 @@ Buka <http://127.0.0.1:8080> lalu login dengan akun admin tadi.
 
 - `schema.sql` dan `seed.sql` aman dijalankan ulang (`IF NOT EXISTS` / `INSERT IGNORE`).
 - `bin/buat-admin.php` juga dipakai untuk **mereset password admin** yang lupa.
-- Sesuaikan `database/seed.sql` (kop, pejabat penandatangan, daftar yang dituju) dengan instansi Anda,
-  atau ubah setelah login lewat menu **Master Data**.
+- `seed.sql` hanya berisi data umum: keperluan, jabatan yang dituju, 16 pertanyaan survei, dan kop.
+  **Nama pegawai serta nama/NIP pejabat penandatangan sengaja tidak disimpan di repositori.** Isi lewat
+  menu **Master Data** setelah login, atau simpan di `database/seed.lokal.sql` (tidak di-commit,
+  sudah ada di `.gitignore`) lalu jalankan setelah `seed.sql`:
+
+  ```bash
+  mysql -u root -p siwanita < database/seed.lokal.sql
+  ```
 
 ### Memperbarui database yang sudah berjalan
 
@@ -387,6 +393,7 @@ siwanita/
 │   └── Views/                  laporan_ikm.php + partials/ (halaman & modal)
 ├── database/
 │   ├── schema.sql, seed.sql
+│   ├── seed.lokal.sql          data pegawai & penandatangan (lokal, tidak di-commit)
 │   └── migrasi/                perubahan skema untuk database yang sudah berjalan
 ├── bin/                        buat-admin.php, bersihkan.php
 ├── tests/                      jalankan.php, unit.php, integrasi.php

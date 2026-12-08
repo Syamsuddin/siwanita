@@ -9,3 +9,6 @@
 # Konfigurasi Claude Code pribadi (path lokal, alias server)
 /.claude/settings.json
 /.claude/settings.local.json
+
+# Data awal khusus instansi (nama & NIP pegawai): jangan di-commit
+/database/seed.lokal.sql
