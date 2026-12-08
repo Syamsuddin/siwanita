@@ -69,6 +69,35 @@ final class Periode
         return ['awal' => $this->awal, 'akhir' => $this->akhir];
     }
 
+    /**
+     * Pilihan bulan untuk dropdown filter: dari bulan tamu tertua sampai bulan
+     * ini (atau bulan data terbaru bila lebih maju), terbaru di atas.
+     * @return list<array{value:string,label:string}>  value 'YYYY-MM'
+     */
+    public static function daftarBulan(): array
+    {
+        static $cache = null;
+        if ($cache !== null) {
+            return $cache;
+        }
+        $r = \App\Database::one("SELECT DATE_FORMAT(MIN(tanggal), '%Y-%m') AS awal, DATE_FORMAT(MAX(tanggal), '%Y-%m') AS akhir FROM tamu") ?? [];
+        $kini = (new \DateTimeImmutable('first day of this month'))->format('Y-m');
+        $awal = ($r['awal'] ?? '') ?: $kini;
+        $akhir = max($kini, ($r['akhir'] ?? '') ?: $kini);
+
+        $cache = [];
+        $d = new \DateTimeImmutable($akhir . '-01');
+        $batas = new \DateTimeImmutable(min($awal, $akhir) . '-01');
+        while ($d >= $batas) {
+            $cache[] = [
+                'value' => $d->format('Y-m'),
+                'label' => self::BULAN[(int) $d->format('n') - 1] . ' ' . $d->format('Y'),
+            ];
+            $d = $d->modify('-1 month');
+        }
+        return $cache;
+    }
+
     // ---- format tanggal Bahasa Indonesia (dipakai laporan) ----
 
     public static function tglPanjang(\DateTimeInterface $d): string

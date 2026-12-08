@@ -1,28 +1,20 @@
 <?php
 /**
- * Filter periode yang dipakai ulang di beberapa halaman.
+ * Filter periode per bulan yang dipakai ulang di beberapa halaman.
  * Variabel: $nama (dashboard|data-tamu|penilaian), $ekstra (HTML tambahan, opsional)
+ * Nilai opsi 'YYYY-MM'; app.js mengubahnya menjadi ?awal=&akhir= (awal-akhir bulan).
  */
+use App\Services\Periode;
 ?>
 <div class="periode-bar d-flex flex-wrap gap-2 align-items-end" data-periode="<?= e($nama) ?>">
     <div>
         <label class="form-label">Periode</label>
-        <select class="form-select form-select-sm" data-role="preset">
-            <option value="semua">Semua waktu</option>
-            <option value="hari">Hari ini</option>
-            <option value="bulan">Bulan ini</option>
-            <option value="triwulan">Triwulan ini</option>
-            <option value="tahun">Tahun ini</option>
-            <option value="custom">Rentang tanggal...</option>
+        <select class="form-select form-select-sm" data-role="bulan">
+            <option value="">Semua waktu</option>
+            <?php foreach (Periode::daftarBulan() as $b): ?>
+                <option value="<?= e($b['value']) ?>"><?= e($b['label']) ?></option>
+            <?php endforeach; ?>
         </select>
-    </div>
-    <div class="d-none" data-role="rentang">
-        <label class="form-label">Dari</label>
-        <input type="date" class="form-control form-control-sm" data-role="awal">
-    </div>
-    <div class="d-none" data-role="rentang">
-        <label class="form-label">Sampai</label>
-        <input type="date" class="form-control form-control-sm" data-role="akhir">
     </div>
     <?= $ekstra ?? '' ?>
 </div>

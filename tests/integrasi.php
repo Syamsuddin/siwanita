@@ -471,6 +471,19 @@ Uji::kasus('landing page publik: statistik agregat tanpa data pribadi + modal lo
     benar(str_contains($tamu->minta('GET', 'index.php')['body'], 'id="main-app"'), 'setelah login tampil aplikasi');
 });
 
+Uji::kasus('filter periode per bulan: data-periode benar & dropdown berisi bulan ini', function () use ($admin) {
+    $r = $admin->minta('GET', 'index.php');
+    status(200, $r);
+    // Regresi: view() dulu menimpa $nama sehingga semua filter ber-data-periode="partials/periode_filter".
+    foreach (['dashboard', 'data-tamu', 'penilaian'] as $nama) {
+        benar(str_contains($r['body'], "data-periode=\"{$nama}\""), "filter {$nama} dirender");
+    }
+    benar(!str_contains($r['body'], 'data-periode="partials/'), 'nama view tidak bocor ke data-periode');
+    benar(str_contains($r['body'], 'value="' . date('Y-m') . '"'), 'opsi bulan ini tersedia');
+    $bulan = date('Y-m');
+    status(200, $admin->minta('GET', "api/tamu?awal={$bulan}-01&akhir=" . date('Y-m-t')), 'API menerima rentang satu bulan');
+});
+
 Uji::kasus('CSP tanpa CDN dan aset vendor lokal tersaji', function () use ($admin) {
     $r = $admin->minta('GET', 'index.php');
     status(200, $r);

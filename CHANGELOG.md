@@ -5,6 +5,20 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), da
 
 ## [Unreleased]
 
+### Diubah
+
+- Filter periode di Dashboard, Data Tamu, dan Penilaian kini berupa dropdown per bulan
+  ("Semua waktu", lalu bulan-bulan dari data tamu tertua sampai bulan ini, terbaru di atas).
+  Pilihan hari ini, triwulan, tahun, dan rentang tanggal dihapus. Export CSV dan Cetak Laporan IKM
+  mengikuti bulan yang dipilih.
+
+### Diperbaiki
+
+- Filter periode tidak berfungsi di semua halaman: helper `view()` mengabaikan variabel `$nama`
+  milik partial (bentrok dengan parameternya sendiri), sehingga atribut `data-periode` selalu
+  bernilai `partials/periode_filter` dan dropdown tidak pernah memicu pemuatan ulang data. Export
+  CSV dan Cetak Laporan IKM pun selalu memakai seluruh data. Ditambah test regresi.
+
 ## [1.1.0] - 2026-12-08
 
 ### Ditambahkan

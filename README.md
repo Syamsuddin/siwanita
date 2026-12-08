@@ -65,7 +65,7 @@ data tersimpan di satu database MySQL/MariaDB dan diakses lewat API JSON dengan 
 - Dashboard ringkas dan halaman penilaian dengan grafik (Chart.js).
 - **Laporan IKM A4 siap cetak** berkop instansi dan blok tanda tangan pejabat; simpan sebagai PDF
   dari dialog cetak browser.
-- Filter periode: hari ini, bulan, triwulan, tahun, atau rentang tanggal.
+- Filter periode per bulan (atau semua waktu) di dashboard, data tamu, penilaian, export, dan laporan.
 - **Import CSV** dari versi lama (pratinjau, deteksi duplikat, satu transaksi) dan **export CSV**
   35 kolom yang terbuka rapi di Excel.
 

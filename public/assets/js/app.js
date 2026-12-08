@@ -114,43 +114,20 @@
     }
 
     // =================================================================
-    // Filter periode (Semua / Hari ini / Bulan ini / Triwulan / Tahun / Rentang)
+    // Filter periode per bulan (Semua waktu / <Bulan Tahun>)
     // =================================================================
 
-    const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
     const Periode = {
+        /** Opsi 'YYYY-MM' -> {awal: tgl 1, akhir: tgl terakhir}; kosong -> semua waktu. */
         get(nama) {
-            const bar = $(`[data-periode="${nama}"]`);
-            if (!bar) return {};
-            const preset = $('[data-role="preset"]', bar).value;
-            const now = new Date();
-            const y = now.getFullYear(), m = now.getMonth();
-            switch (preset) {
-                case 'hari': return { awal: ymd(now), akhir: ymd(now) };
-                case 'bulan': return { awal: ymd(new Date(y, m, 1)), akhir: ymd(new Date(y, m + 1, 0)) };
-                case 'triwulan': {
-                    const q = Math.floor(m / 3) * 3;
-                    return { awal: ymd(new Date(y, q, 1)), akhir: ymd(new Date(y, q + 3, 0)) };
-                }
-                case 'tahun': return { awal: `${y}-01-01`, akhir: `${y}-12-31` };
-                case 'custom': return { awal: $('[data-role="awal"]', bar).value, akhir: $('[data-role="akhir"]', bar).value };
-                default: return {};
-            }
+            const sel = $(`[data-periode="${nama}"] [data-role="bulan"]`);
+            const m = sel && /^(\d{4})-(\d{2})$/.exec(sel.value);
+            if (!m) return {};
+            const hariTerakhir = new Date(Number(m[1]), Number(m[2]), 0).getDate();
+            return { awal: `${sel.value}-01`, akhir: `${sel.value}-${String(hariTerakhir).padStart(2, '0')}` };
         },
         init(nama, onChange) {
-            const bar = $(`[data-periode="${nama}"]`);
-            if (!bar) return;
-            const preset = $('[data-role="preset"]', bar);
-            preset.addEventListener('change', () => {
-                const custom = preset.value === 'custom';
-                $$('[data-role="rentang"]', bar).forEach(el => el.classList.toggle('d-none', !custom));
-                if (!custom) onChange();
-            });
-            $$('[data-role="awal"], [data-role="akhir"]', bar).forEach(el => el.addEventListener('change', () => {
-                const p = Periode.get(nama);
-                if (p.awal && p.akhir) onChange();
-            }));
+            $(`[data-periode="${nama}"] [data-role="bulan"]`)?.addEventListener('change', () => onChange());
         }
     };
 
