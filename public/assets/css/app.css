@@ -1,0 +1,562 @@
+/* SIWANITA - gaya aplikasi (dipindah dari <style> di APLIKASI_SIWANITA.html) */
+:root {
+    --primary-color: #1e40af;
+    --secondary-color: #64748b;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+}
+
+body {
+    background-image: url('../img/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    position: relative;
+    min-height: 100vh;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: -1;
+}
+
+/* Login Container */
+.login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+}
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-logo img {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 3px solid rgba(255,255,255,0.9);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.login-title {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.login-subtitle {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.form-floating label {
+    color: #64748b;
+}
+
+.btn-login {
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.btn-login:hover {
+    background-color: #1e3a8a;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(30, 64, 175, 0.4);
+}
+
+.divider {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.divider span {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0 15px;
+    position: relative;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.sidebar {
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(51, 65, 85, 0.95) 100%);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+.sidebar .nav-link {
+    color: #cbd5e1;
+    padding: 12px 20px;
+    margin: 5px 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+    transform: translateX(5px);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(30, 64, 175, 0.4);
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.stat-card {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.3; }
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #1e3a8a;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(30, 64, 175, 0.4);
+}
+
+.table {
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.table thead th {
+    background-color: rgba(241, 245, 249, 0.9);
+    border: none;
+    font-weight: 600;
+    color: #334155;
+    padding: 15px;
+}
+
+.table tbody td {
+    padding: 15px;
+    vertical-align: middle;
+    border-color: rgba(226, 232, 240, 0.5);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.status-menunggu { background-color: #fef3c7; color: #92400e; }
+.status-diterima { background-color: #dbeafe; color: #1e40af; }
+.status-selesai { background-color: #d1fae5; color: #065f46; }
+
+.survey-question {
+    background-color: rgba(248, 250, 252, 0.9);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(226, 232, 240, 0.5);
+    transition: all 0.3s ease;
+}
+
+.survey-question:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 10px rgba(30, 64, 175, 0.2);
+}
+
+/* Komitmen Anti-Suap Banner */
+.commitment-banner {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(245, 158, 11, 0.08) 100%);
+    border: 2px solid rgba(239, 68, 68, 0.35);
+    border-left: 6px solid var(--danger-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: all 0.3s ease;
+}
+
+.commitment-banner.is-checked {
+    border-color: rgba(16, 185, 129, 0.5);
+    border-left-color: var(--success-color);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(5, 150, 105, 0.08) 100%);
+}
+
+.commitment-banner .commitment-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--danger-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.commitment-banner.is-checked .commitment-icon {
+    background: var(--success-color);
+}
+
+.commitment-banner .commitment-body {
+    flex: 1;
+}
+
+.commitment-banner .commitment-title {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+}
+
+.commitment-banner .commitment-text {
+    color: #334155;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+}
+
+.commitment-banner .form-check {
+    margin: 0;
+    padding-left: 1.8em;
+}
+
+.commitment-banner .form-check-input {
+    cursor: pointer;
+    width: 1.15em;
+    height: 1.15em;
+    margin-top: 0.15em;
+}
+
+.commitment-banner .form-check-input:checked {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.commitment-banner .form-check-label {
+    cursor: pointer;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 575.98px) {
+    .commitment-banner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+    .commitment-banner .commitment-icon {
+        align-self: center;
+    }
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin: 20px 0;
+}
+
+.comment-box {
+    background-color: rgba(248, 250, 252, 0.9);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.loading-spinner {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+}
+
+.page-title {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(30, 64, 175, 0.8);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.form-control, .form-select {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(30, 64, 175, 0.25);
+}
+
+.modal-content {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 250px;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+    }
+}
+
+/* Header dengan logo BKPSDM */
+.app-header {
+    background: rgba(30, 64, 175, 0.9);
+    color: white;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.app-header p {
+    margin: 5px 0 0 0;
+    opacity: 0.9;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+/* Custom dropdown styling */
+.form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.no-data-message {
+    text-align: center;
+    padding: 40px;
+    color: #64748b;
+    font-style: italic;
+}
+
+/* Footer Styles */
+.app-footer {
+    background: rgba(30, 64, 175, 0.9);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    font-size: 14px;
+}
+
+.app-footer a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.app-footer a:hover {
+    text-decoration: underline;
+}
+
+/* IKM Category Colors */
+.category-tidak-baik { color: #ef4444; }
+.category-kurang-baik { color: #f59e0b; }
+.category-baik { color: #10b981; }
+.category-sangat-baik { color: #059669; }
+
+/* =====================================================================
+   Tambahan versi server (PHP + MySQL)
+   ===================================================================== */
+
+/* Varian warna kartu statistik (dulu ditulis sebagai style inline) */
+.stat-card.v-menunggu { background: linear-gradient(135deg, rgba(240, 147, 251, 0.9) 0%, rgba(245, 87, 108, 0.9) 100%); }
+.stat-card.v-diterima { background: linear-gradient(135deg, rgba(79, 172, 254, 0.9) 0%, rgba(0, 242, 254, 0.9) 100%); }
+.stat-card.v-selesai  { background: linear-gradient(135deg, rgba(250, 112, 154, 0.9) 0%, rgba(254, 225, 64, 0.9) 100%); }
+
+.sidebar-logo {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.sidebar-instansi { font-size: 0.7rem; }
+.sidebar .nav-link { cursor: pointer; }
+.sidebar .nav-section {
+    color: #94a3b8;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 12px 30px 2px;
+}
+
+/* Grafik: pesan "belum ada data" ditumpuk di atas kanvas, kanvas tidak
+   dihapus (versi lama menghapus kanvas sehingga grafik tak bisa muncul lagi) */
+.chart-container .no-data-message {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Filter periode */
+.periode-bar .form-label { margin-bottom: 2px; font-size: 0.8rem; color: #475569; }
+.periode-bar .form-select, .periode-bar .form-control { min-width: 150px; }
+
+/* Tabel data tamu */
+.table td.text-nowrap small { color: #64748b; }
+.pagination .page-link { cursor: pointer; }
+
+/* Pertanyaan survei yang dirender dinamis */
+.survey-question .form-check-label { cursor: pointer; }
+
+/* Detail tamu */
+.detail-list dt { color: #64748b; font-weight: 500; }
+.detail-list dd { margin-bottom: 0.6rem; }
+
+/* Halaman login: pesan error */
+.login-card .alert { font-size: 0.9rem; }
+
+/* Toast bertumpuk rapi di pojok kanan bawah */
+#toast-area { z-index: 1100; }
+
+/* Audit log */
+.audit-detail { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: #475569; word-break: break-word; }

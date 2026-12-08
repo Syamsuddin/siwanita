@@ -1,0 +1,25 @@
+{
+    "name": "bkpsdm-hss/siwanita",
+    "description": "SIWANITA - Sistem Wawasan Informasi Tamu (buku tamu & survei IKM)",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*",
+        "ext-json": "*"
+    },
+    "suggest": {
+        "phpoffice/phpspreadsheet": "Untuk export Excel (.xlsx) selain CSV",
+        "dompdf/dompdf": "Untuk membuat PDF laporan IKM di server"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "scripts": {
+        "serve": "php -S 127.0.0.1:8080 -t public public/router.php"
+    }
+}

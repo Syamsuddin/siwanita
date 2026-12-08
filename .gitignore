@@ -1,0 +1,11 @@
+/.env
+/vendor/
+/storage/logs/*
+!/storage/logs/.gitkeep
+.DS_Store
+
+# Peta graphify: dibangun ulang otomatis setelah commit, bukan sumber
+/graphify-out/
+# Konfigurasi Claude Code pribadi (path lokal, alias server)
+/.claude/settings.json
+/.claude/settings.local.json
