@@ -5,6 +5,13 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), da
 
 ## [Unreleased]
 
+### Ditambahkan
+
+- `bin/kalibrasi-ikm.php`: menyelaraskan survei DEMO agar IKM per bulan 2026 mengikuti baseline
+  resmi Januari-Juni (97,75; 97,88; 97,92; 98,00; 98,75; 98,75 beserta jumlah responden dan
+  komposisi jenis kelamin) dan proyeksi tren naik Juli-Desember (98,89 s/d 99,28). Survei asli tidak
+  diubah tetapi ikut dihitung; hasil diverifikasi dengan rumus aplikasi (`--cek` untuk melihat saja).
+
 ### Diubah
 
 - Filter periode di Dashboard, Data Tamu, dan Penilaian kini berupa dropdown per bulan

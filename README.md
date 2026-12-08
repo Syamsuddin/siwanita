@@ -151,6 +151,11 @@ Ingin melihat dashboard berisi data? `php bin/seed-demo.php` mengisi tamu dan su
 nomor HP berawalan `0800`); hapus semuanya dengan `php bin/seed-demo.php --hapus`. Di server dengan
 `APP_ENV=production` keduanya butuh `--paksa`. **Hapus data demo sebelum aplikasi dipakai resmi.**
 
+Riwayat IKM per bulan 2026 untuk data demo bisa diselaraskan dengan baseline resmi lewat
+`php bin/kalibrasi-ikm.php` (cek dulu dengan `--cek`): Januari-Juni mengikuti infografis IKM BKPSDM
+HSS (nilai, jumlah responden, komposisi jenis kelamin), Juli-Desember proyeksi tren naik. Hanya survei
+tamu demo yang diubah.
+
 - `schema.sql` dan `seed.sql` aman dijalankan ulang (`IF NOT EXISTS` / `INSERT IGNORE`).
 - `bin/buat-admin.php` juga dipakai untuk **mereset password admin** yang lupa.
 - `seed.sql` hanya berisi data umum: keperluan, jabatan yang dituju, 16 pertanyaan survei, dan kop.
