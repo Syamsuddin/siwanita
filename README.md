@@ -69,6 +69,13 @@ data tersimpan di satu database MySQL/MariaDB dan diakses lewat API JSON dengan 
 - **Import CSV** dari versi lama (pratinjau, deteksi duplikat, satu transaksi) dan **export CSV**
   35 kolom yang terbuka rapi di Excel.
 
+### Halaman depan
+
+- **Landing page publik** di alamat utama: statistik tamu (total, menunggu, diterima, selesai, hari ini,
+  bulan ini) dan nilai IKM tahun berjalan. Hanya angka agregat, tanpa nama atau data pribadi tamu.
+- **Login lewat modal** (tampilkan password, peringatan Caps Lock); `index.php#login` membuka modal
+  langsung, dan `login.php` tetap tersedia sebagai halaman cadangan.
+
 ### Administrasi
 
 - Tiga peran: **admin**, **operator**, **pimpinan**. Akun dibuat admin; password awal wajib diganti.
@@ -138,7 +145,11 @@ php bin/buat-admin.php admin "Administrator"
 php -S 127.0.0.1:8080 -t public public/router.php
 ```
 
-Buka <http://127.0.0.1:8080> lalu login dengan akun admin tadi.
+Buka <http://127.0.0.1:8080>, klik **Masuk**, lalu login dengan akun admin tadi.
+
+Ingin melihat dashboard berisi data? `php bin/seed-demo.php` mengisi tamu dan survei DEMO (bertanda,
+nomor HP berawalan `0800`); hapus semuanya dengan `php bin/seed-demo.php --hapus`. Di server dengan
+`APP_ENV=production` keduanya butuh `--paksa`. **Hapus data demo sebelum aplikasi dipakai resmi.**
 
 - `schema.sql` dan `seed.sql` aman dijalankan ulang (`IF NOT EXISTS` / `INSERT IGNORE`).
 - `bin/buat-admin.php` juga dipakai untuk **mereset password admin** yang lupa.
@@ -373,8 +384,8 @@ publik.
 ```text
 siwanita/
 ├── public/                     ← document root
-│   ├── index.php               kerangka aplikasi (cek sesi, menu sesuai peran)
-│   ├── login.php               halaman login
+│   ├── index.php               landing page publik (belum login) / kerangka aplikasi (sudah login)
+│   ├── login.php               halaman login cadangan (utama: modal di landing page)
 │   ├── laporan.php             Laporan IKM siap cetak A4
 │   ├── router.php              router khusus `php -S` (tidak dipakai di Apache/Nginx)
 │   ├── api/index.php           front controller semua endpoint JSON
@@ -390,12 +401,12 @@ siwanita/
 │   ├── Core/                   Config, Http, HttpException, Router, Csrf, Validator
 │   ├── Services/               Audit, Ikm, Periode, StatistikIkm, CsvTamu
 │   ├── Controllers/            Auth, Tamu, Survei, Statistik, Master, Import, Export, User, Laporan
-│   └── Views/                  laporan_ikm.php + partials/ (halaman & modal)
+│   └── Views/                  landing.php, laporan_ikm.php + partials/ (halaman, modal, form login)
 ├── database/
 │   ├── schema.sql, seed.sql
 │   ├── seed.lokal.sql          data pegawai & penandatangan (lokal, tidak di-commit)
 │   └── migrasi/                perubahan skema untuk database yang sudah berjalan
-├── bin/                        buat-admin.php, bersihkan.php
+├── bin/                        buat-admin.php, bersihkan.php, seed-demo.php
 ├── tests/                      jalankan.php, unit.php, integrasi.php
 ├── docs/                       banner, social preview, tangkapan layar
 ├── storage/logs/

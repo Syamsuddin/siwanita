@@ -3,6 +3,30 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), dan versi mengikuti
 [Semantic Versioning](https://semver.org/lang/id/).
 
+## [Unreleased]
+
+## [1.1.0] - 2026-12-08
+
+### Ditambahkan
+
+- Landing page publik di alamat utama (`index.php` saat belum login): kartu statistik total tamu,
+  menunggu, diterima, dan selesai, ditambah tamu hari ini, tamu bulan ini, serta nilai dan mutu IKM
+  tahun berjalan. Angka dihitung di server dan hanya berupa agregat, tanpa nama, instansi, nomor HP,
+  atau komentar tamu.
+- Login lewat modal di landing page, dengan tombol tampilkan/sembunyikan password, peringatan Caps
+  Lock, dan indikator proses. Alamat `index.php#login` membuka modal secara otomatis.
+- `bin/seed-demo.php` untuk mengisi data DEMO tamu dan survei IKM (bertanda, deterministik, nomor HP
+  berawalan `0800`) serta menghapusnya kembali dengan `--hapus`.
+- Test integrasi landing page: statistik tampil, data pribadi tidak bocor, login dari landing berhasil.
+
+### Diubah
+
+- Pengunjung yang belum login tidak lagi dialihkan ke `login.php`, tetapi melihat landing page.
+- Logout kembali ke landing page; sesi berakhir (API 401) dan `laporan.php` tanpa login diarahkan ke
+  `index.php#login`.
+- Form login dipindah ke `src/Views/partials/form_login.php` dan dipakai bersama oleh modal dan
+  `login.php`, yang kini menjadi halaman cadangan dengan tautan kembali ke beranda.
+
 ## [1.0.0] - 2026-12-08
 
 Rilis pertama versi server (PHP + MySQL), pengganti `APLIKASI_SIWANITA.html` yang menyimpan data di
@@ -34,3 +58,6 @@ Rilis pertama versi server (PHP + MySQL), pengganti `APLIKASI_SIWANITA.html` yan
 
 - `database/migrasi/2026-12-08_users_sesi_versi.sql` untuk database yang dibuat sebelum rilis ini.
 
+[Unreleased]: https://github.com/Syamsuddin/siwanita/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Syamsuddin/siwanita/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/Syamsuddin/siwanita/releases/tag/v1.0.0
